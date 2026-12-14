@@ -4,7 +4,6 @@ export function buildResumeText() {
   const lines = [
     profile.name,
     `${profile.role} · ${profile.university}`,
-    `Reg No: ${profile.regNo}`,
     "",
     `Email: ${profile.email}`,
     `Phone / WhatsApp: ${profile.phone}`,

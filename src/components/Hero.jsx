@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 import { profile } from "../data.js";
-import profileImg from "../assets/profile.jpg";
 
 const ROLES = ["Full-Stack Developer", "React Developer", "MERN Stack Developer", "AI-Powered Web Developer"];
 
@@ -104,7 +103,22 @@ export default function Hero() {
           </div>
         </div>
         <div className="hero-photo">
-          <img src={profileImg} alt="Muhammad Waseem Akram" />
+          <picture>
+            <source
+              type="image/webp"
+              srcSet="/images/profile-gradient-400.webp 400w, /images/profile-gradient-800.webp 800w, /images/profile-gradient-1000.webp 1000w"
+              sizes="(max-width: 600px) 290px, 400px"
+            />
+            <img
+              src="/images/profile-gradient-800.jpg"
+              srcSet="/images/profile-gradient-400.jpg 400w, /images/profile-gradient-800.jpg 800w, /images/profile-gradient-1000.jpg 1000w"
+              sizes="(max-width: 600px) 290px, 400px"
+              width="800"
+              height="800"
+              alt="Portrait of Muhammad Waseem Akram, Full-Stack Web Developer"
+              fetchPriority="high"
+            />
+          </picture>
           <span className="float-badge left">💻 MERN Stack</span>
           <span className="float-badge right">🎨 UI/UX Design</span>
         </div>
