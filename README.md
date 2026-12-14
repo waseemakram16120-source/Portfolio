@@ -29,7 +29,8 @@ npm run preview    # serve the production build locally
 
 - `src/data.js` — all content (profile, education, experience, skills, projects, services)
 - `src/components/` — Navbar, Hero, About, Education, Experience, Skills, Projects, Services, Reviews, Contact, Footer
-- `src/assets/profile.jpg` — profile photo
+- `public/images/profile-new.jpg` — original profile photo; `profile-*.{webp,jpg}` (original background) and `profile-gradient-*.{webp,jpg}` (background removed, brand gradient) at 400/800/1000px
+- `public/images/og-image.jpg` — 1200×630 social share image; favicons in `public/`
 - `src/utils/resume.js` — generates the downloadable text resume
 
 ## Notes
