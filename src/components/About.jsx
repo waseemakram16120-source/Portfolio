@@ -1,12 +1,11 @@
 import { profile } from "../data.js";
-import profileImg from "../assets/profile.jpg";
 
 export default function About() {
   return (
     <section className="alt" id="about">
       <div className="container about-grid">
         <div className="about-photo">
-          <img src={profileImg} alt="Muhammad Waseem Akram at work" />
+          <img src="/images/profile-800.jpg" alt="Portrait of Muhammad Waseem Akram, Full-Stack Web Developer" width="800" height="800" loading="lazy" />
           <div className="about-count"><strong>5+</strong><span>Projects Built</span></div>
         </div>
         <div className="about-text">
