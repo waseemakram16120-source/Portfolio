@@ -9,7 +9,6 @@ export const profile = {
   firstName: "Waseem",
   role: "Final Year BSCS Student",
   university: "COMSATS University Vehari",
-  regNo: "FA23-BCS-039",
   email: "waseemakram16120@gmail.com",
   phone: "+92 305 8810303",
   phoneRaw: "03058810303",
@@ -23,8 +22,6 @@ export const profile = {
     "Hi, I'm Muhammad Waseem Akram, a passionate Full-Stack Developer currently pursuing a BS Computer Science at COMSATS University Vehari. I enjoy building modern, scalable and user-friendly web applications while continuously learning new technologies.",
   bio2:
     "From exam-preparation platforms with real AI quizzes to a full-stack event management app and my final year project — an adaptive Grade 1 maths learning platform — I focus on shipping real, working products, not just demos.",
-  mission: "To build scalable digital products that solve real-world problems elegantly.",
-  vision: "To become an industry-leading software engineer and creative entrepreneur.",
 };
 
 export const education = [
@@ -32,19 +29,13 @@ export const education = [
     period: "2023 – Present",
     title: "Bachelor in Computer Science (BSCS)",
     institution: "COMSATS University Vehari",
-    detail: "Currently in final year (7th Semester) · Reg No FA23-BCS-039",
+    detail: "Currently in final year (7th Semester)",
   },
   {
     period: "2021 – 2023",
     title: "FSc (Pre-Engineering)",
     institution: "Daanish School, Rahim Yar Khan",
     detail: "Pre-Engineering",
-  },
-  {
-    period: "2019 – 2021",
-    title: "Matric",
-    institution: "Daanish School, Rahim Yar Khan",
-    detail: "Matriculation",
   },
 ];
 

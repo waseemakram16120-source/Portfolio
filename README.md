@@ -1,8 +1,7 @@
 # Muhammad Waseem Akram — Portfolio (React + Vite)
 
 Personal portfolio for Muhammad Waseem Akram, Final Year BSCS student at
-COMSATS University Vehari (Reg No FA23-BCS-039). Dark theme with an
-orange-to-gold gradient accent, matching the reference design.
+COMSATS University Vehari. Dark navy theme with gold accents and a light mode.
 
 ## Run locally
 

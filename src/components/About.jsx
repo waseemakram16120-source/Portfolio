@@ -13,18 +13,6 @@ export default function About() {
           <h2>Professional Bio</h2>
           <p>{profile.bio1}</p>
           <p>{profile.bio2}</p>
-          <div className="mini-cards">
-            <div className="mini-card">
-              <span className="icon">🎯</span>
-              <h3>Mission</h3>
-              <p>{profile.mission}</p>
-            </div>
-            <div className="mini-card">
-              <span className="icon">👁️</span>
-              <h3>Vision</h3>
-              <p>{profile.vision}</p>
-            </div>
-          </div>
           <div className="stats-strip" aria-label="Work by the numbers">
             <div className="stat"><strong>5+</strong><span>Projects Built</span></div>
             <div className="stat"><strong>135+</strong><span>Exam Questions</span></div>
