@@ -185,7 +185,7 @@
       .proj-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
       .proj-card:hover{transform:translateY(-6px);border-color:var(--gold)}
       .proj-media{position:relative;height:210px;overflow:hidden}
-      .proj-media img{width:100%;height:100%;object-fit:cover}
+      .proj-media img{width:100%;height:100%;object-fit:cover;object-position:top}
       .lang-badge{position:absolute;top:14px;right:14px;background:rgba(7,11,22,.72);color:#fff;font-size:.75rem;font-weight:600;padding:5px 12px;border-radius:999px;display:flex;align-items:center;gap:7px;backdrop-filter:blur(4px)}
       .lang-badge i{width:9px;height:9px;border-radius:50%;background:var(--gold);display:block}
       .lang-badge.ts i{background:#38bdf8}
@@ -278,10 +278,21 @@
         .hero p.lead{margin-inline:auto}
         .hero-cta,.socials{justify-content:center}
         .badge{margin-inline:auto}
-        .hero-photo{order:-1}
-        .hero-photo{display:flex;flex-direction:column;align-items:center;gap:10px}
-        .chip{position:static}
-        .chip-a,.chip-b{left:auto;right:auto;top:auto;bottom:auto}
+        /* Name and role first, then the photo, then the rest of the intro */
+        .hero-grid{gap:0}
+        .hero-copy{display:contents}
+        .hero-copy .badge{order:1;justify-self:center}
+        .hero h1{order:2}
+        .typed-line{order:3}
+        .hero-photo{order:4;margin:18px auto 30px}
+        .hero p.lead{order:5}
+        .hero-cta{order:6}
+        .socials{order:7}
+        .portrait{--size:min(280px,62vw)}
+        .chip{padding:7px 12px;font-size:.8rem;gap:6px;border-radius:12px}
+        .chip svg{width:14px;height:14px}
+        .chip-a{top:14px;left:-44px}
+        .chip-b{bottom:18px;right:-44px}
         .about-grid,.contact-grid{grid-template-columns:1fr}
         .exp-badge{right:10px}
         .svc-grid,.proj-grid{grid-template-columns:1fr 1fr}
@@ -293,7 +304,8 @@
         .btn-hire{padding:9px 16px;font-size:.9rem}
         .timeline{padding-left:44px}
         .tl-dot{left:-44px}
-        .portrait{--size:min(290px,78vw)}
+        .portrait{--size:min(220px,56vw)}
+        .chip-a{left:-36px} .chip-b{right:-36px}
         .info-card,.form-card{padding:26px}
       }
       @media (prefers-reduced-motion:reduce){
@@ -389,6 +401,11 @@
       .proj-card:hover{box-shadow:0 24px 50px -24px rgba(0,0,0,.5)}
       .proj-media img{transition:transform .6s var(--ease)}
       .proj-card:hover .proj-media img{transform:scale(1.04)}
+      .proj-ph{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;text-align:center;padding:20px;
+        background:radial-gradient(120% 90% at 85% 0%,rgba(245,185,33,.22),transparent 55%),radial-gradient(90% 80% at 0% 100%,rgba(249,115,22,.16),transparent 60%),linear-gradient(135deg,#16213b,#070b16);
+        color:#f1f5f9}
+      .proj-ph strong{font-family:var(--font-head);font-size:1.6rem;font-weight:800;letter-spacing:-.01em}
+      .proj-ph span{color:#c7d0dd;font-size:.85rem}
       .client-badge{position:absolute;top:14px;left:14px;background:linear-gradient(92deg,#eab308,var(--gold));color:#131313;font-size:.74rem;font-weight:700;padding:5px 12px;border-radius:999px}
       .proj-body .tags{margin:0 0 14px}
       .proj-date{color:var(--muted);font-size:.85rem;margin:auto 0 16px!important}
@@ -487,7 +504,7 @@
           <a href="#skills">Skills</a>
           <a href="#projects">Projects</a>
           <a href="#services">Services</a>
-          <a href="#reviews">Reviews</a>
+          <!-- Reviews link hidden until there are real reviews: <a href="#reviews">Reviews</a> -->
           <a href="#contact">Contact</a>
         </nav>
         <div class="nav-actions">
@@ -506,7 +523,7 @@
       <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile">
         <a href="#home">Home</a><a href="#about">About</a><a href="#education">Education</a>
         <a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#projects">Projects</a>
-        <a href="#services">Services</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a>
+        <a href="#services">Services</a><!-- <a href="#reviews">Reviews</a> --><a href="#contact">Contact</a>
       </nav>
     </header>
 
@@ -516,7 +533,7 @@
     <section class="hero" id="home">
       <div class="hero-bg" aria-hidden="true"><i></i></div>
       <div class="wrap hero-grid">
-        <div>
+        <div class="hero-copy">
           <span class="badge">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3 1 8.5l11 5.5 9-4.5V15h2V8.5L12 3ZM5 12.6V16c0 1.66 3.13 3 7 3s7-1.34 7-3v-3.4l-7 3.5-7-3.5Z"/></svg>
             Final Year — BSCS
@@ -546,8 +563,8 @@
         <div class="hero-photo">
           <div class="portrait">
             <picture>
-              <source type="image/webp" srcset="/images/profile-gradient-400.webp 400w, /images/profile-gradient-800.webp 800w, /images/profile-gradient-1000.webp 1000w" sizes="(max-width: 600px) 290px, 400px" />
-              <img src="/images/profile-gradient-800.jpg" srcset="/images/profile-gradient-400.jpg 400w, /images/profile-gradient-800.jpg 800w, /images/profile-gradient-1000.jpg 1000w" sizes="(max-width: 600px) 290px, 400px"
+              <source type="image/webp" srcset="/images/profile-gradient-400.webp 400w, /images/profile-gradient-800.webp 800w, /images/profile-gradient-1000.webp 1000w" sizes="(max-width: 600px) 220px, (max-width: 960px) 280px, 400px" />
+              <img src="/images/profile-gradient-800.jpg" srcset="/images/profile-gradient-400.jpg 400w, /images/profile-gradient-800.jpg 800w, /images/profile-gradient-1000.jpg 1000w" sizes="(max-width: 600px) 220px, (max-width: 960px) 280px, 400px"
                    width="800" height="800" alt="Portrait of Muhammad Waseem Akram, Full-Stack Web Developer"
                    loading="eager" fetchpriority="high" />
             </picture>
@@ -710,7 +727,7 @@
             </div>
           </article>
           <article class="proj-card reveal" data-cat="fullstack" data-name="mathquest grade 1 mathematics learning platform fyp react typescript">
-            <div class="proj-media"><img src="/images/projects/mathquest-480.webp" srcset="/images/projects/mathquest-480.webp 480w, /images/projects/mathquest-800.webp 800w" sizes="(max-width: 600px) 92vw, (max-width: 960px) 46vw, 400px" width="800" height="600" alt="Young students learning with tablets in a classroom" loading="lazy" decoding="async" /><span class="lang-badge ts"><i></i>TypeScript</span></div>
+            <div class="proj-media"><!-- TODO: replace with a real screenshot of MathQuest --><div class="proj-ph" aria-hidden="true"><strong>MathQuest</strong><span>Grade 1 maths · English / Urdu</span></div><span class="lang-badge ts"><i></i>TypeScript</span></div>
             <div class="proj-body">
               <h3>MathQuest — FYP</h3>
               <p>Interactive, adaptive Grade 1 mathematics learning platform covering the entire Punjab Grade 1 textbook — all six units, bilingual English / Urdu with an Urdu audio engine and hands-on simulations.</p>
@@ -720,7 +737,7 @@
             </div>
           </article>
           <article class="proj-card reveal" data-cat="frontend ai" data-name="cadettocsp exam prep ppsc fpsc css pma paf navy mcq quiz firebase gemini">
-            <div class="proj-media"><img src="/images/projects/cadettocsp-480.webp" srcset="/images/projects/cadettocsp-480.webp 480w, /images/projects/cadettocsp-800.webp 800w, /images/projects/cadettocsp-1200.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 960px) 46vw, 400px" width="1536" height="1024" alt="A student taking an online multiple-choice test on a laptop" loading="lazy" decoding="async" /><span class="lang-badge"><i></i>JavaScript</span></div>
+            <div class="proj-media"><img src="/images/projects/cadettocsp/desktop-home-480.webp" srcset="/images/projects/cadettocsp/desktop-home-480.webp 480w, /images/projects/cadettocsp/desktop-home-800.webp 800w, /images/projects/cadettocsp/desktop-home-1440.webp 1440w" sizes="(max-width: 600px) 92vw, (max-width: 960px) 46vw, 400px" width="1440" height="900" alt="CadetToCSP homepage — “From Cadet Initials to CSP Officer Exams”" loading="lazy" decoding="async" /><span class="lang-badge"><i></i>JavaScript</span></div>
             <div class="proj-body">
               <h3>CadetToCSP</h3>
               <p>Exam-prep platform for PPSC, FPSC, CSS and Armed Forces initial tests — 135-question bank, mixed mock tests, real Gemini AI quiz generation, Firebase accounts, cloud sync, leaderboard and analytics.</p>
@@ -730,7 +747,7 @@
             </div>
           </article>
           <article class="proj-card reveal" data-cat="fullstack" data-name="eventflow event management system react node express mongodb jwt">
-            <div class="proj-media"><img src="/images/projects/eventflow-480.webp" srcset="/images/projects/eventflow-480.webp 480w, /images/projects/eventflow-800.webp 800w" sizes="(max-width: 600px) 92vw, (max-width: 960px) 46vw, 400px" width="800" height="800" alt="A large conference audience watching a stage presentation" loading="lazy" decoding="async" /><span class="lang-badge"><i></i>JavaScript</span></div>
+            <div class="proj-media"><img src="/images/projects/eventflow/desktop-home-480.webp" srcset="/images/projects/eventflow/desktop-home-480.webp 480w, /images/projects/eventflow/desktop-home-800.webp 800w, /images/projects/eventflow/desktop-home-1440.webp 1440w" sizes="(max-width: 600px) 92vw, (max-width: 960px) 46vw, 400px" width="1440" height="900" alt="EventFlow homepage — “Discover & Create Unforgettable Events”" loading="lazy" decoding="async" /><span class="lang-badge"><i></i>JavaScript</span></div>
             <div class="proj-body">
               <h3>EventFlow</h3>
               <p>Full-stack event management app — React frontend with a Node.js / Express / Mongoose backend, JWT auth, validation, rate limiting, featured events, search, sorting and pagination.</p>
@@ -741,7 +758,7 @@
           </article>
           <!-- TODO: confirm the tech stack and category of the next two projects (filed under Frontend for now) -->
           <article class="proj-card reveal" data-cat="frontend" data-name="ai mock interview coach practice questions scoring roles">
-            <div class="proj-media"><img src="/images/projects/interview-coach-480.webp" srcset="/images/projects/interview-coach-480.webp 480w, /images/projects/interview-coach-800.webp 800w" sizes="(max-width: 600px) 92vw, (max-width: 960px) 46vw, 400px" width="800" height="533" alt="A job interview handshake across a table" loading="lazy" decoding="async" /><span class="lang-badge"><i></i>JavaScript</span></div>
+            <div class="proj-media"><!-- TODO: replace with a real screenshot of Interview Coach --><div class="proj-ph" aria-hidden="true"><strong>Interview Coach</strong><span>90 questions · 5 roles</span></div><span class="lang-badge"><i></i>JavaScript</span></div>
             <div class="proj-body">
               <h3>AI Mock Interview Coach</h3>
               <p>Interview practice app with a 90-question bank across 5 roles and 3 difficulty levels, per-question timers, key-point scoring and a detailed per-answer performance report.</p>
@@ -751,7 +768,7 @@
             </div>
           </article>
           <article class="proj-card reveal" data-cat="frontend" data-name="doctorhub doctor appointment healthcare booking">
-            <div class="proj-media"><img src="/images/projects/doctorhub-480.webp" srcset="/images/projects/doctorhub-480.webp 480w, /images/projects/doctorhub-800.webp 800w, /images/projects/doctorhub-1200.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 960px) 46vw, 400px" width="1586" height="992" alt="A doctor consulting with a patient in a clinic" loading="lazy" decoding="async" /><span class="lang-badge"><i></i>JavaScript</span></div>
+            <div class="proj-media"><!-- TODO: replace with a real screenshot of doctorhub --><div class="proj-ph" aria-hidden="true"><strong>doctorhub</strong><span>Doctors &amp; appointments</span></div><span class="lang-badge"><i></i>JavaScript</span></div>
             <div class="proj-body">
               <h3>doctorhub</h3>
               <p>A healthcare web application for finding doctors and managing appointments — one of the projects pinned on my GitHub profile.</p>
@@ -793,7 +810,8 @@
     </section>
 
     <!-- ================= Reviews ================= -->
-    <section id="reviews" class="alt">
+    <!-- Client Reviews is hidden until there are real reviews. To show it: remove `hidden` below and restore the two nav links. -->
+    <section id="reviews" class="alt" hidden>
       <div class="wrap">
         <p class="kicker">Testimonials</p>
         <h2 class="sec-title">Client Reviews</h2>
